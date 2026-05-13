@@ -1,0 +1,167 @@
+=== PRD ===
+PRODUCT REQUIREMENTS DOCUMENT
+AI-Powered Adaptive Learning Engine
+Version 1.0  |  May 2026  |  Confidential
+Field
+Details
+Project Name
+AI-Powered Adaptive Learning Engine
+Document Type
+Product Requirements Document (PRD)
+Version
+1.0
+Status
+Draft
+Date
+May 2026
+Domain
+EdTech / Generative AI / Cognitive Psychology
+
+
+1. Executive Summary
+Students today face two interconnected problems when using AI-assisted learning tools: Executive Dysfunction, caused by the decision fatigue of unstructured syllabi, and the Illusion of Competence, where students believe they have learned material when they have only copied AI-generated answers. This product bridges B.Tech (Generative AI) with Psychology (Cognitive Load Theory and the Zone of Proximal Development) to address both issues with a single, empathetic, adaptive platform.
+
+The AI-Powered Adaptive Learning Engine acts as an intelligent tutor that monitors not just whether a student answers correctly, but how they answer — tracking hesitation, streaks, and failure patterns to dynamically adjust question difficulty in real time.
+
+2. Problem Statement
+2.1 Primary Pain Points
+Problem
+Root Cause
+Impact
+Executive Dysfunction
+Unstructured learning paths with no clear starting point
+Students stall and give up before beginning
+Illusion of Competence
+Standard AI tools give answers directly
+Students mistake familiarity for understanding
+Cognitive Overload
+Questions remain too hard after failure
+Frustration loops; disengagement
+Temporal Blindness
+No tracking of time spent per question
+Hesitation and low confidence go undetected
+
+2.2 Gap in Existing Solutions
+ChatGPT and similar tools provide direct answers, eliminating the productive struggle necessary for long-term learning.
+Static quiz platforms do not adapt to cognitive state in real time.
+No existing consumer EdTech product monitors both correctness and hesitation latency to build a cognitive confidence model.
+
+3. Goals & Objectives
+3.1 Product Goals
+Eliminate Executive Dysfunction by providing a structured, adaptive learning path with a clear starting level.
+Eliminate the Illusion of Competence by requiring demonstrated mastery across multiple attempts before level advancement.
+Prevent cognitive overload by actively detecting distress signals and lowering difficulty in real time.
+Track long-term student progress through persistent user accounts and dashboards.
+
+3.2 Success Metrics
+Metric
+Baseline
+Target (3 months)
+Session completion rate
+N/A (new product)
+70%+
+Avg. correct answers per session
+N/A
+Increase 20% week-over-week
+Cognitive overload triggers per session
+N/A
+Decline 30% over 4 weeks
+DAU / MAU ratio
+N/A
+40%+
+
+4. Target Users & Personas
+4.1 Primary Persona — The Struggling Student
+Name: Rohan, 2nd Year B.Tech
+Problem: Opens a topic to study but doesn't know where to start. Uses ChatGPT to do assignments but fails exams
+Goal: Understand DSA well enough to crack placements
+Motivation: Fear of falling behind peers
+
+4.2 Secondary Persona — The Motivated Self-Learner
+Name: Priya, Working Professional
+Problem: Wants to upskill in Python but has limited time and needs efficient, focused practice
+Goal: Complete a subject in short daily sessions
+Motivation: Career growth and structured progression
+
+5. Feature Requirements
+5.1 Core Adaptive Engine (P0 — Must Have)
+Feature
+Description
+Priority
+Baseline Level Assignment
+All sessions start at Level 1 (Beginner) to calibrate student baseline
+P0
+Staggered Level-Up Logic
+1 correct answer advances Level 1→2. 2 consecutive correct answers required for Level 2→3
+P0
+Cognitive Overload Rescue
+2 consecutive incorrect answers triggers an automatic difficulty downgrade
+P0
+Temporal Latency Tracking
+Per-question response time is captured and flagged when hesitation is detected
+P0
+
+5.2 New Features Being Added (P1 — High Priority)
+User Login & Registration — Email/password authentication to enable persistent sessions across devices.
+Progress Dashboard — Visual representation of level history, accuracy trends, hesitation patterns, and subject performance over time.
+Subject Switching — Students can choose from multiple topics (e.g., Python, Data Structures & Algorithms, Operating Systems) in a single session.
+Question Timers — Configurable countdown timers per question that add psychological pressure and feed into the hesitation model.
+
+5.3 Out of Scope (v1.0)
+Peer-to-peer learning or leaderboards
+Offline mode
+Mobile native application (web-responsive only in v1)
+Instructor/admin panel
+
+6. UX & Design Requirements
+The interface must communicate current difficulty level clearly at all times (e.g., visual badge or progress bar).
+Timer must be prominent and non-distracting — visible but not anxiety-inducing.
+Upon Cognitive Overload Rescue, the UI must provide positive, encouraging feedback ('Let us rebuild from here') rather than highlighting failure.
+The Dashboard must be scannable in under 30 seconds — prioritise trend lines and streaks over raw numbers.
+Subject switching must be possible mid-session without losing progress on the current subject.
+
+7. Constraints & Assumptions
+7.1 Constraints
+Built on a web-first architecture with responsive design.
+AI question generation is powered by Generative AI (LLM API), with a curated fallback bank.
+Initial subject coverage limited to: Python, DSA, DBMS.
+
+7.2 Assumptions
+Students have access to a stable internet connection.
+AI responses are deterministic enough per level to ensure difficulty consistency.
+Users will complete a minimum of 5 questions per session for the adaptive model to function effectively.
+
+8. Risks & Mitigations
+Risk
+Likelihood
+Mitigation
+AI generates questions at wrong difficulty
+Medium
+Manual review + level-tagging of question bank
+Overload rescue triggers too aggressively
+Medium
+Calibrate threshold with user testing
+Session drop-off before enough data is collected
+High
+Gamified onboarding flow + streak incentives
+User data privacy compliance
+Low
+Follow GDPR + India PDPB 2023 guidelines
+
+9. Proposed Roadmap
+Phase
+Deliverables
+Timeline
+Phase 1 — MVP
+Adaptive engine, 3 levels, Python subject, basic UI
+Weeks 1–4
+Phase 2 — Auth + Dashboard
+Login/registration, progress dashboard, subject switching
+Weeks 5–8
+Phase 3 — Timers + Tuning
+Timers, hesitation model calibration, DSA & DBMS subjects
+Weeks 9–12
+
+
+— End of Product Requirements Document —
+

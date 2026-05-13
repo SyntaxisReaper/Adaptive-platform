@@ -1,0 +1,461 @@
+=== PRD ===
+PRODUCT REQUIREMENTS DOCUMENT
+AI-Powered Adaptive Learning Engine
+Version 1.0  |  May 2026  |  Confidential
+Field
+Details
+Project Name
+AI-Powered Adaptive Learning Engine
+Document Type
+Product Requirements Document (PRD)
+Version
+1.0
+Status
+Draft
+Date
+May 2026
+Domain
+EdTech / Generative AI / Cognitive Psychology
+
+
+1. Executive Summary
+Students today face two interconnected problems when using AI-assisted learning tools: Executive Dysfunction, caused by the decision fatigue of unstructured syllabi, and the Illusion of Competence, where students believe they have learned material when they have only copied AI-generated answers. This product bridges B.Tech (Generative AI) with Psychology (Cognitive Load Theory and the Zone of Proximal Development) to address both issues with a single, empathetic, adaptive platform.
+
+The AI-Powered Adaptive Learning Engine acts as an intelligent tutor that monitors not just whether a student answers correctly, but how they answer — tracking hesitation, streaks, and failure patterns to dynamically adjust question difficulty in real time.
+
+2. Problem Statement
+2.1 Primary Pain Points
+Problem
+Root Cause
+Impact
+Executive Dysfunction
+Unstructured learning paths with no clear starting point
+Students stall and give up before beginning
+Illusion of Competence
+Standard AI tools give answers directly
+Students mistake familiarity for understanding
+Cognitive Overload
+Questions remain too hard after failure
+Frustration loops; disengagement
+Temporal Blindness
+No tracking of time spent per question
+Hesitation and low confidence go undetected
+
+2.2 Gap in Existing Solutions
+ChatGPT and similar tools provide direct answers, eliminating the productive struggle necessary for long-term learning.
+Static quiz platforms do not adapt to cognitive state in real time.
+No existing consumer EdTech product monitors both correctness and hesitation latency to build a cognitive confidence model.
+
+3. Goals & Objectives
+3.1 Product Goals
+Eliminate Executive Dysfunction by providing a structured, adaptive learning path with a clear starting level.
+Eliminate the Illusion of Competence by requiring demonstrated mastery across multiple attempts before level advancement.
+Prevent cognitive overload by actively detecting distress signals and lowering difficulty in real time.
+Track long-term student progress through persistent user accounts and dashboards.
+
+3.2 Success Metrics
+Metric
+Baseline
+Target (3 months)
+Session completion rate
+N/A (new product)
+70%+
+Avg. correct answers per session
+N/A
+Increase 20% week-over-week
+Cognitive overload triggers per session
+N/A
+Decline 30% over 4 weeks
+DAU / MAU ratio
+N/A
+40%+
+
+4. Target Users & Personas
+4.1 Primary Persona — The Struggling Student
+Name: Rohan, 2nd Year B.Tech
+Problem: Opens a topic to study but doesn't know where to start. Uses ChatGPT to do assignments but fails exams
+Goal: Understand DSA well enough to crack placements
+Motivation: Fear of falling behind peers
+
+4.2 Secondary Persona — The Motivated Self-Learner
+Name: Priya, Working Professional
+Problem: Wants to upskill in Python but has limited time and needs efficient, focused practice
+Goal: Complete a subject in short daily sessions
+Motivation: Career growth and structured progression
+
+5. Feature Requirements
+5.1 Core Adaptive Engine (P0 — Must Have)
+Feature
+Description
+Priority
+Baseline Level Assignment
+All sessions start at Level 1 (Beginner) to calibrate student baseline
+P0
+Staggered Level-Up Logic
+1 correct answer advances Level 1→2. 2 consecutive correct answers required for Level 2→3
+P0
+Cognitive Overload Rescue
+2 consecutive incorrect answers triggers an automatic difficulty downgrade
+P0
+Temporal Latency Tracking
+Per-question response time is captured and flagged when hesitation is detected
+P0
+
+5.2 New Features Being Added (P1 — High Priority)
+User Login & Registration — Email/password authentication to enable persistent sessions across devices.
+Progress Dashboard — Visual representation of level history, accuracy trends, hesitation patterns, and subject performance over time.
+Subject Switching — Students can choose from multiple topics (e.g., Python, Data Structures & Algorithms, Operating Systems) in a single session.
+Question Timers — Configurable countdown timers per question that add psychological pressure and feed into the hesitation model.
+
+5.3 Out of Scope (v1.0)
+Peer-to-peer learning or leaderboards
+Offline mode
+Mobile native application (web-responsive only in v1)
+Instructor/admin panel
+
+6. UX & Design Requirements
+The interface must communicate current difficulty level clearly at all times (e.g., visual badge or progress bar).
+Timer must be prominent and non-distracting — visible but not anxiety-inducing.
+Upon Cognitive Overload Rescue, the UI must provide positive, encouraging feedback ('Let us rebuild from here') rather than highlighting failure.
+The Dashboard must be scannable in under 30 seconds — prioritise trend lines and streaks over raw numbers.
+Subject switching must be possible mid-session without losing progress on the current subject.
+
+7. Constraints & Assumptions
+7.1 Constraints
+Built on a web-first architecture with responsive design.
+AI question generation is powered by Generative AI (LLM API), with a curated fallback bank.
+Initial subject coverage limited to: Python, DSA, DBMS.
+
+7.2 Assumptions
+Students have access to a stable internet connection.
+AI responses are deterministic enough per level to ensure difficulty consistency.
+Users will complete a minimum of 5 questions per session for the adaptive model to function effectively.
+
+8. Risks & Mitigations
+Risk
+Likelihood
+Mitigation
+AI generates questions at wrong difficulty
+Medium
+Manual review + level-tagging of question bank
+Overload rescue triggers too aggressively
+Medium
+Calibrate threshold with user testing
+Session drop-off before enough data is collected
+High
+Gamified onboarding flow + streak incentives
+User data privacy compliance
+Low
+Follow GDPR + India PDPB 2023 guidelines
+
+9. Proposed Roadmap
+Phase
+Deliverables
+Timeline
+Phase 1 — MVP
+Adaptive engine, 3 levels, Python subject, basic UI
+Weeks 1–4
+Phase 2 — Auth + Dashboard
+Login/registration, progress dashboard, subject switching
+Weeks 5–8
+Phase 3 — Timers + Tuning
+Timers, hesitation model calibration, DSA & DBMS subjects
+Weeks 9–12
+
+
+— End of Product Requirements Document —
+
+=== TRD ===
+TECHNICAL REQUIREMENTS DOCUMENT
+AI-Powered Adaptive Learning Engine
+Version 1.0  |  May 2026  |  Engineering Team
+Field
+Details
+Document Type
+Technical Requirements Document (TRD)
+Version
+1.0
+Stack
+React, Node.js, PostgreSQL, LLM API
+Architecture
+Client-Server, REST API, Stateless Backend
+Date
+May 2026
+
+
+1. System Architecture Overview
+The application follows a three-tier Client-Server architecture: a React frontend, a Node.js/Express REST API backend, and a PostgreSQL relational database. The AI question generation layer calls an external LLM API (e.g., OpenAI/Anthropic) and is isolated as a service module for easy swap.
+
+1.1 Architecture Layers
+Layer
+Technology & Responsibility
+Frontend (Client)
+React.js — UI rendering, state management (Context API or Redux), timer logic, session tracking
+Backend (API Server)
+Node.js + Express.js — REST API, adaptive engine logic, JWT auth, session management
+Database
+PostgreSQL — User accounts, question banks, session history, progress records
+AI/LLM Layer
+OpenAI API / Anthropic API — Dynamic question generation per difficulty level and subject
+Hosting
+Vercel (Frontend) + Railway or Render (Backend + DB)
+
+2. Database Schema
+2.1 Users Table
+Column
+Type
+Constraints
+Description
+user_id
+UUID
+PRIMARY KEY
+Unique identifier
+email
+VARCHAR(255)
+UNIQUE, NOT NULL
+Login email
+password_hash
+VARCHAR(255)
+NOT NULL
+bcrypt hash
+created_at
+TIMESTAMP
+DEFAULT NOW()
+Registration time
+
+2.2 Sessions Table
+Column
+Type
+Constraints
+Description
+session_id
+UUID
+PRIMARY KEY
+Session identifier
+user_id
+UUID
+FK -> users
+Owner of session
+subject
+VARCHAR(100)
+NOT NULL
+e.g., Python, DSA
+current_level
+INT
+DEFAULT 1
+1=Beginner, 2=Inter, 3=Advanced
+consecutive_correct
+INT
+DEFAULT 0
+Counter for level-up trigger
+consecutive_wrong
+INT
+DEFAULT 0
+Counter for overload rescue
+started_at
+TIMESTAMP
+DEFAULT NOW()
+Session start time
+
+2.3 Question Attempts Table
+Column
+Type
+Constraints
+Description
+attempt_id
+UUID
+PRIMARY KEY
+Unique attempt
+session_id
+UUID
+FK -> sessions
+Parent session
+question_text
+TEXT
+NOT NULL
+The question shown
+difficulty_level
+INT
+NOT NULL
+1, 2, or 3 at time of ask
+is_correct
+BOOLEAN
+NOT NULL
+Correctness of answer
+time_taken_ms
+INT
+
+Response latency in milliseconds
+
+3. Adaptive Engine — Business Logic
+3.1 Level Transition Rules
+The adaptive engine is the core decision-making module. It runs server-side after each answer submission to determine the next question's difficulty level.
+
+Trigger Condition
+Action
+Rationale
+Session start
+Set level = 1 (Beginner)
+Ensures calibrated baseline for all students
+1 correct answer at Level 1
+Advance to Level 2
+Single correct proves basic competency
+2 consecutive correct answers at Level 2
+Advance to Level 3
+Requires mastery proof, not luck
+2 consecutive incorrect answers (any level)
+Downgrade level by 1 (min: Level 1)
+Cognitive Overload Rescue
+Any correct answer
+Reset consecutive_wrong = 0
+Overload counter cleared
+Any incorrect answer
+Reset consecutive_correct = 0
+Level-up streak broken
+
+3.2 Pseudocode — Answer Processing
+FUNCTION processAnswer(session, isCorrect):
+  IF isCorrect:
+    session.consecutive_wrong = 0
+    session.consecutive_correct += 1
+    IF session.current_level == 1:
+      session.current_level = 2
+      session.consecutive_correct = 0
+    ELSE IF session.current_level == 2 AND consecutive_correct >= 2:
+      session.current_level = 3
+      session.consecutive_correct = 0
+  ELSE:
+    session.consecutive_correct = 0
+    session.consecutive_wrong += 1
+    IF session.consecutive_wrong >= 2:
+      session.current_level = MAX(1, current_level - 1)
+      session.consecutive_wrong = 0
+      TRIGGER: cognitive_overload_rescue_event
+  SAVE session to DB
+  RETURN next_question at session.current_level
+
+3.3 Temporal Latency Tracking
+The frontend records a start timestamp (Date.now()) when a question renders. On answer submission, it calculates time_taken_ms = Date.now() - start_time and sends it to the backend.
+
+High hesitation threshold: time_taken_ms > 90% of the per-level average for the user.
+Flagged responses are stored and surfaced in the Progress Dashboard as a 'confidence signal'.
+Hesitation data does not directly trigger level changes in v1 — it is observational only.
+
+4. REST API Specification
+4.1 Authentication Endpoints
+Method
+Endpoint
+Auth Required
+Description
+POST
+/auth/register
+No
+Register new user, returns JWT
+POST
+/auth/login
+No
+Authenticate user, returns JWT
+
+4.2 Session & Learning Endpoints
+Method
+Endpoint
+Auth
+Description
+POST
+/sessions/start
+JWT
+Create new session, optionally with subject
+GET
+/sessions/:id/question
+JWT
+Fetch next question at current level
+POST
+/sessions/:id/answer
+JWT
+Submit answer + time_taken_ms, returns updated level
+GET
+/sessions/:id/summary
+JWT
+Session-end report: score, level history, hesitation
+GET
+/users/me/dashboard
+JWT
+All-time stats, accuracy trends, subject breakdown
+GET
+/subjects
+None
+List available subjects for subject switching
+
+5. Authentication & Security
+5.1 Authentication Flow
+Passwords are hashed using bcrypt with a work factor of 12.
+On successful login/registration, a signed JWT is returned with a 7-day expiry.
+All protected routes require the Authorization: Bearer <token> header.
+The backend validates the JWT on every request using middleware before routing.
+
+5.2 Security Requirements
+All API traffic must be served over HTTPS.
+Rate limiting: maximum 10 requests per second per IP on auth routes.
+SQL injection prevention: all queries must use parameterized statements.
+No plain-text passwords are stored or logged at any point.
+
+6. Frontend Architecture
+6.1 Component Structure
+Component
+Responsibility
+<AuthPage />
+Login and registration forms, JWT storage in memory/context
+<SubjectSelector />
+Grid of available subjects; sends subject to session init
+<QuestionCard />
+Renders question, options, countdown timer; records start_time
+<Timer />
+Displays countdown; emits timeout event if time limit exceeded
+<LevelIndicator />
+Visual badge/progress bar showing current level (1/2/3)
+<FeedbackBanner />
+Shows 'correct / incorrect / overload rescue' messages
+<Dashboard />
+Charts: accuracy over time, level progression, subject breakdown
+
+6.2 State Management
+Global state (user, JWT, currentSession) managed via React Context API.
+Session state (currentLevel, consecutiveCorrect, consecutiveWrong) is owned by the backend and fetched after each answer.
+Timer state is local to <QuestionCard /> and does not persist after the question changes.
+
+7. LLM Integration — Question Generation
+7.1 Prompt Strategy
+Questions are generated dynamically using a structured system prompt. The backend constructs the prompt with subject and level parameters before calling the LLM API.
+
+System: You are an adaptive education engine.
+Generate a multiple-choice question for the subject: {subject}
+at difficulty level: {level} (1=Beginner, 2=Intermediate, 3=Advanced).
+Return JSON: { question, options: [A,B,C,D], correct_option, explanation }
+
+7.2 Fallback Strategy
+A curated offline question bank (minimum 50 questions per subject per level) is maintained in the database.
+If the LLM API call fails or exceeds 3 seconds, the system falls back to a random question from the bank.
+All LLM-generated questions are cached per (subject, level) pair for 24 hours to reduce API costs.
+
+8. Non-Functional Requirements
+Category
+Requirement
+Measurement
+Performance
+API response < 500ms (p95)
+Measured via APM tool
+Availability
+99.5% uptime SLA
+Monitored via Uptime Robot
+Scalability
+Support 1,000 concurrent sessions
+Load test with k6
+LLM Latency
+Question generation < 3s
+Timeout + fallback at 3s
+Data Retention
+Session data retained 12 months
+Automated DB cleanup job
+
+
+— End of Technical Requirements Document —

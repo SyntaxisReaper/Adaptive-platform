@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Application Flow — AI-Powered Adaptive Learning Engine</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --bg2: #f5f4f0;
+    --bg3: #eeede9;
+    --text: #1a1a18;
+    --text2: #5a5a56;
+    --text3: #8a8a84;
+    --border: rgba(0,0,0,0.12);
+    --border2: rgba(0,0,0,0.22);
+    --radius: 8px;
+    --radius-lg: 12px;
+    --blue-bg: #e6f1fb; --blue-border: #378add; --blue-text: #0c447c;
+    --green-bg: #eaf3de; --green-border: #639922; --green-text: #27500a;
+    --amber-bg: #faeeda; --amber-border: #ba7517; --amber-text: #633806;
+    --red-bg: #fcebeb; --red-border: #e24b4a; --red-text: #791f1f;
+    --purple-bg: #eeedfe; --purple-border: #afa9ec; --purple-text: #3c3489;
+    --info-bg: #e6f1fb; --info-border: #185fa5; --info-text: #0c447c;
+    --success-bg: #eaf3de; --success-border: #3b6d11; --success-text: #27500a;
+    --warn-bg: #faeeda; --warn-border: #854f0b; --warn-text: #633806;
+    --danger-bg: #fcebeb; --danger-border: #a32d2d; --danger-text: #791f1f;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1e1e1c; --bg2: #272724; --bg3: #2f2f2c;
+      --text: #e8e6de; --text2: #a8a69e; --text3: #68665e;
+      --border: rgba(255,255,255,0.1); --border2: rgba(255,255,255,0.2);
+      --blue-bg: #042c53; --blue-border: #185fa5; --blue-text: #b5d4f4;
+      --green-bg: #173404; --green-border: #3b6d11; --green-text: #c0dd97;
+      --amber-bg: #412402; --amber-border: #854f0b; --amber-text: #fac775;
+      --red-bg: #501313; --red-border: #a32d2d; --red-text: #f7c1c1;
+      --purple-bg: #26215c; --purple-border: #3c3489; --purple-text: #cecbf6;
+      --info-bg: #042c53; --info-border: #185fa5; --info-text: #b5d4f4;
+      --success-bg: #173404; --success-border: #3b6d11; --success-text: #c0dd97;
+      --warn-bg: #412402; --warn-border: #854f0b; --warn-text: #fac775;
+      --danger-bg: #501313; --danger-border: #a32d2d; --danger-text: #f7c1c1;
+    }
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: var(--bg2);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 32px 24px 48px;
+  }
+
+  header {
+    max-width: 900px;
+    margin: 0 auto 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  header .eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text3);
+    letter-spacing: .07em;
+    text-transform: uppercase;
+  }
+  header h1 {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  header p {
+    font-size: 13px;
+    color: var(--text2);
+    margin-top: 2px;
+  }
+
+  .flow-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .lane {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px 18px 18px;
+  }
+  .lane-label {
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--text3);
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    padding-left: 2px;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius);
+    border: 0.5px solid var(--border2);
+    background: var(--bg);
+    padding: 8px 12px;
+    min-width: 118px;
+    max-width: 155px;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: box-shadow .15s, border-color .15s;
+    text-align: center;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+  .box:hover { box-shadow: 0 0 0 2px var(--border2); }
+  .box .title { font-weight: 500; font-size: 12.5px; color: var(--text); }
+  .box .sub   { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+  .box.blue   { border-color: var(--blue-border); background: var(--blue-bg); }
+  .box.blue .title { color: var(--blue-text); }
+  .box.blue .sub   { color: var(--blue-text); opacity: .75; }
+  .box.green  { border-color: var(--green-border); background: var(--green-bg); }
+  .box.green .title { color: var(--green-text); }
+  .box.green .sub   { color: var(--green-text); opacity: .75; }
+  .box.amber  { border-color: var(--amber-border); background: var(--amber-bg); }
+  .box.amber .title { color: var(--amber-text); }
+  .box.amber .sub   { color: var(--amber-text); opacity: .75; }
+  .box.danger { border-color: var(--red-border); background: var(--red-bg); }
+  .box.danger .title { color: var(--red-text); }
+  .box.danger .sub   { color: var(--red-text); opacity: .75; }
+  .box.purple { border-color: var(--purple-border); background: var(--purple-bg); }
+  .box.purple .title { color: var(--purple-text); }
+  .box.purple .sub   { color: var(--purple-text); opacity: .75; }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 10px;
+    border: 0.5px solid;
+    margin-top: 4px;
+  }
+  .badge-p0 { background: var(--danger-bg); color: var(--danger-text); border-color: var(--danger-border); }
+  .badge-p1 { background: var(--warn-bg);   color: var(--warn-text);   border-color: var(--warn-border); }
+
+  .arr {
+    display: flex; align-items: center; gap: 2px;
+    color: var(--text3); font-size: 13px; flex-shrink: 0;
+  }
+  .arr .lbl { font-size: 10px; color: var(--text3); }
+
+  .arr-v {
+    display: flex; flex-direction: column; align-items: flex-start;
+    color: var(--text3); font-size: 11px;
+    padding: 0 0 0 16px; gap: 1px; margin: 2px 0;
+  }
+  .arr-v .line { width: 1px; height: 14px; background: var(--border2); }
+  .arr-v .head { font-size: 10px; }
+  .arr-v .lbl  { font-size: 10px; color: var(--text3); }
+
+  .cond {
+    display: flex; align-items: center; justify-content: center;
+    width: 52px; height: 52px;
+    background: var(--bg);
+    border: 0.5px solid var(--border2);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+    border-radius: 4px;
+  }
+  .cond .inner {
+    transform: rotate(-45deg);
+    font-size: 10px; font-weight: 500;
+    color: var(--text2); text-align: center; line-height: 1.2;
+  }
+  .cond.blue { border-color: var(--blue-border); background: var(--blue-bg); }
+  .cond.blue .inner { color: var(--blue-text); }
+
+  .detail-panel {
+    background: var(--bg);
+    border: 0.5px solid var(--border2);
+    border-left: 3px solid var(--blue-border);
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    margin-top: 10px;
+    animation: fadeIn .2s ease;
+  }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(-4px); } to { opacity:1; transform:none; } }
+  .detail-panel h3 {
+    font-size: 13.5px; font-weight: 500; color: var(--text);
+    margin: 0 0 10px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .detail-panel ul {
+    margin: 0; padding: 0 0 0 18px;
+    color: var(--text2); font-size: 13px; line-height: 1.85;
+  }
+  .close-btn {
+    font-size: 12px; color: var(--text3); cursor: pointer;
+    border: none; background: none; padding: 0; line-height: 1;
+  }
+
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px;
+    background: var(--bg); border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg); padding: 12px 16px;
+  }
+  .legend-title { font-size: 11px; font-weight: 500; color: var(--text3); width: 100%; letter-spacing: .06em; text-transform: uppercase; }
+  .leg-item { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text2); }
+  .leg-swatch { width: 13px; height: 13px; border-radius: 3px; border: 0.5px solid; flex-shrink: 0; }
+
+  footer {
+    max-width: 900px; margin: 24px auto 0;
+    font-size: 11px; color: var(--text3); text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="eyebrow">Application Flow · v1.0 · May 2026</span>
+  <h1>AI-Powered Adaptive Learning Engine</h1>
+  <p>Click any box to expand its logic and API details. P0 = Must Have &nbsp;·&nbsp; P1 = High Priority.</p>
+</header>
+
+<div class="flow-wrap">
+
+  <!-- Lane 1 -->
+  <div class="lane">
+    <div class="lane-label">1 · Auth &amp; onboarding</div>
+    <div class="row">
+      <div class="box" onclick="show('start')">
+        <span class="title">App launch</span>
+        <span class="sub">Web entry point</span>
+      </div>
+      <div class="arr"><i class="ti ti-arrow-right"></i></div>
+      <div class="cond blue"><div class="inner">Logged in?</div></div>
+      <div class="arr"><span class="lbl">No</span><i class="ti ti-arrow-right"></i></div>
+      <div class="box blue" onclick="show('auth')">
+        <span class="title">Login / Register</span>
+        <span class="sub">Email + password</span>
+        <span class="badge badge-p0">P0</span>
+      </div>
+      <div class="arr"><i class="ti ti-arrow-right"></i></div>
+      <div class="box green" onclick="show('jwt')">
+        <span class="title">JWT issued</span>
+        <span class="sub">7-day expiry</span>
+      </div>
+      <div class="arr"><i class="ti ti-arrow-right"></i></div>
+      <div class="box" onclick="show('home')">
+        <span class="title">Home screen</span>
+        <span class="sub">Subject grid + dashboard</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="arr-v">
+    <div class="line"></div><div class="head">↓</div>
+    <div class="lbl">Select subject</div>
+    <div class="line"></div>
+  </div>
+
+  <!-- Lane 2 -->
+  <div class="lane">
+    <div class="lane-label">2 · Subject &amp; session setup</div>
+    <div class="row">
+      <div class="box blue" onclick="show('subject')">
+        <span class="title">Subject selector</span>
+        <span class="sub">Python / DSA / DBMS</span>
+        <span class="badge badge-p1">P1</span>
+      </div>
+      <div class="arr"><i class="ti ti-arrow-right"></i></div>
+      <div class="box" onclick="show('session')">
+        <span class="title">Start session</span>
+        <span class="sub">POST /sessions/start</span>
+      </div>
+      <div class="arr"><i class="ti ti-arrow-right"></i></div>
+      <div class="box green" onclick="show('level')">
+        <span class="title">Level set: 1</span>
+        <span class="sub">Baseline assignment</span>
+        <span class="badge badge-p0">P0</span>
+      </div>
+      <div class="arr"><i class="ti ti-arrow-right"></i></div>
+      <div class="box" onclick="show('qfetch')">
+        <span class="title">Fetch question</span>
+        <span class="sub">LLM → fallback bank</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="arr-v">
+    <div class="line"></div><div class="head">↓</div>
+    <div class="lbl">Question rendered</div>
+    <div class="line"></div>
+  </div>
+
+  <!-- Lane 3 -->
+  <div class="lane">
+    <div class="lane-label">3 · Adaptive quiz loop</div>
+    <div class="row" style="align-items:flex-start;flex-wrap:wrap;gap:10px">
+
+      <!-- Column: question + answer + diamond -->
+      <div style="display:flex;flex-direction:column;align-items:center;gap:7px">
+        <div class="box purple" onclick="show('qcard')">
+          <span class="title">Question card</span>
+          <span class="sub">MCQ + timer starts</span>
+          <span class="badge badge-p1">P1</span>
+        </div>
+        <div class="arr-v"><div class="line"></div><div class="head">↓</div></div>
+        <div class="box" onclick="show('answer')">
+          <span class="title">Student answers</span>
+          <span class="sub">+ time_taken_ms sent</span>
+        </div>
+        <div class="arr-v"><div class="line"></div><div class="head">↓</div></div>
+        <div class="cond blue"><div class="inner">Correct?</div></div>
+      </div>
+
+      <!-- Arrow: Yes -->
+      <div class="arr" style="margin-top:90px"><i class="ti ti-arrow-right"></i><span class="lbl">Yes</span></div>
+
+      <!-- Column: correct path -->
+      <div style="display:flex;flex-direction:column;align-items:center;gap:7px">
+        <div class="box green" onclick="show('correct')">
+          <span class="title">Correct path</span>
+          <span class="sub">+1 consec. correct</span>
+        </div>
+        <div class="arr-v"><div class="line"></div><div class="head">↓</div></div>
+        <div class="cond"><div class="inner">Level up?</div></div>
+        <div class="arr-v"><div class="line"></div><div class="lbl">2 consec. (L2→L3)</div><div class="head">↓</div></div>
+        <div class="box green" onclick="show('levelup')">
+          <span class="title">Level up!</span>
+          <span class="sub">Badge + next Q</span>
+          <span class="badge badge-p0">P0</span>
+        </div>
+      </div>
+
+      <!-- Arrow: No -->
+      <div class="arr" style="margin-top:90px"><i class="ti ti-arrow-right"></i><span class="lbl">No</span></div>
+
+      <!-- Column: wrong path -->
+      <div style="display:flex;flex-direction:column;align-items:center;gap:7px">
+        <div class="box danger" onclick="show('wrong')">
+          <span class="title">Wrong path</span>
+          <span class="sub">+1 consec. wrong</span>
+        </div>
+        <div class="arr-v"><div class="line"></div><div class="head">↓</div></div>
+        <div class="cond"><div class="inner">2 in row?</div></div>
+        <div class="arr-v"><div class="line"></div><div class="lbl">Overload rescue</div><div class="head">↓</div></div>
+        <div class="box amber" onclick="show('rescue')">
+          <span class="title">Downgrade level</span>
+          <span class="sub">Rebuild confidence</span>
+          <span class="badge badge-p0">P0</span>
+        </div>
+      </div>
+
+      <!-- Column: hesitation -->
+      <div style="display:flex;flex-direction:column;gap:7px;margin-top:6px;padding-left:4px">
+        <div class="box amber" onclick="show('hesitation')">
+          <span class="title">Hesitation flagged</span>
+          <span class="sub">time_taken_ms high</span>
+          <span class="badge badge-p1">P1</span>
+        </div>
+        <div class="arr-v"><div class="line"></div><div class="head">↓</div></div>
+        <div class="box" onclick="show('saved')">
+          <span class="title">Stored in DB</span>
+          <span class="sub">Confidence signal</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loop / session end row -->
+    <div style="margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <div class="cond" style="width:42px;height:42px"><div class="inner" style="font-size:9px">Session end?</div></div>
+      <div class="arr"><span class="lbl">No, loop</span><i class="ti ti-arrow-right"></i></div>
+      <div class="box" onclick="show('qfetch')">
+        <span class="title">Next question</span>
+        <span class="sub">at updated level</span>
+      </div>
+      <div class="arr"><span class="lbl">Yes</span><i class="ti ti-arrow-right"></i></div>
+      <div class="box green" onclick="show('summary')">
+        <span class="title">Session summary</span>
+        <span class="sub">Score + level history</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="arr-v">
+    <div class="line"></div><div class="head">↓</div>
+    <div class="lbl">Persist &amp; review</div>
+    <div class="line"></div>
+  </div>
+
+  <!-- Lane 4 -->
+  <div class="lane">
+    <div class="lane-label">4 · Dashboard &amp; persistence</div>
+    <div class="row">
+      <div class="box blue" onclick="show('dashboard')">
+        <span class="title">Progress dashboard</span>
+        <span class="sub">GET /users/me/dashboard</span>
+        <span class="badge badge-p1">P1</span>
+      </div>
+      <div class="arr"><i class="ti ti-arrow-right"></i></div>
+      <div class="box" onclick="show('accuracy')">
+        <span class="title">Accuracy trends</span>
+        <span class="sub">Chart over sessions</span>
+      </div>
+      <div class="arr"><i class="ti ti-arrow-right"></i></div>
+      <div class="box" onclick="show('hesitationdash')">
+        <span class="title">Hesitation chart</span>
+        <span class="sub">Confidence signals</span>
+      </div>
+      <div class="arr"><i class="ti ti-arrow-right"></i></div>
+      <div class="box" onclick="show('switchsubject')">
+        <span class="title">Switch subject</span>
+        <span class="sub">Mid-session switch</span>
+        <span class="badge badge-p1">P1</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail panel -->
+  <div id="detail" style="display:none" class="detail-panel">
+    <h3>
+      <span id="detail-title"></span>
+      <button class="close-btn" onclick="document.getElementById('detail').style.display='none'">✕ close</button>
+    </h3>
+    <ul id="detail-body"></ul>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <span class="legend-title">Legend</span>
+    <div class="leg-item"><div class="leg-swatch" style="background:var(--blue-bg);border-color:var(--blue-border)"></div>Auth / UI action</div>
+    <div class="leg-item"><div class="leg-swatch" style="background:var(--green-bg);border-color:var(--green-border)"></div>Success / level advance</div>
+    <div class="leg-item"><div class="leg-swatch" style="background:var(--red-bg);border-color:var(--red-border)"></div>Wrong answer path</div>
+    <div class="leg-item"><div class="leg-swatch" style="background:var(--amber-bg);border-color:var(--amber-border)"></div>Overload / hesitation</div>
+    <div class="leg-item"><div class="leg-swatch" style="background:var(--purple-bg);border-color:var(--purple-border)"></div>Active quiz state</div>
+    <div class="leg-item"><div class="leg-swatch" style="background:var(--bg2);border-color:var(--border2)"></div>Neutral / structural</div>
+    <div class="leg-item"><div class="leg-swatch" style="background:var(--danger-bg);border-color:var(--danger-border)"></div><span style="font-size:10px;font-weight:500;color:var(--danger-text)">P0</span>&nbsp;Must Have</div>
+    <div class="leg-item"><div class="leg-swatch" style="background:var(--warn-bg);border-color:var(--warn-border)"></div><span style="font-size:10px;font-weight:500;color:var(--warn-text)">P1</span>&nbsp;High Priority</div>
+  </div>
+
+</div>
+
+<footer>AI-Powered Adaptive Learning Engine &nbsp;·&nbsp; Application Flow v1.0 &nbsp;·&nbsp; May 2026</footer>
+
+<script>
+const nodes = {
+  start:        { title: "App launch", body: ["Entry point: the user navigates to the web app.", "Frontend checks for a valid JWT in React context.", "If found and unexpired → route to Home screen.", "If missing or expired → route to Login / Register page."] },
+  auth:         { title: "Login / Register (P0)", body: ["POST /auth/register: creates user, hashes password with bcrypt (cost 12), returns JWT.", "POST /auth/login: verifies credentials, returns signed JWT.", "JWT is stored in React context (not localStorage for XSS safety).", "All subsequent API calls include: Authorization: Bearer &lt;token&gt;.", "Rate limited to 10 req/s per IP to prevent brute-force attacks."] },
+  jwt:          { title: "JWT issued", body: ["Signed JWT with 7-day expiry.", "Payload contains: user_id, email, issued_at.", "All protected routes validate the token in middleware before routing.", "On expiry, user is redirected back to the login page."] },
+  home:         { title: "Home screen", body: ["Displays a subject selection grid: Python, DSA, DBMS.", "Shows a quick stats strip: last session score, current level per subject.", "Navigation link to the full Progress Dashboard.", "Option to continue a previous incomplete session."] },
+  subject:      { title: "Subject selector (P1)", body: ["Student picks a subject: Python, DSA, or DBMS (v1 subjects).", "GET /subjects returns the active subject list from the database.", "Selected subject is stored in session context.", "Subject can be switched mid-session without losing progress on the other subject."] },
+  session:      { title: "Start session", body: ["POST /sessions/start — creates a new row in the sessions table.", "Initialises: current_level=1, consecutive_correct=0, consecutive_wrong=0.", "Returns: session_id used for all subsequent calls in this session.", "Can optionally resume an existing incomplete session for the same subject."] },
+  level:        { title: "Baseline level: 1 (P0)", body: ["All sessions start at Level 1 (Beginner).", "Prevents cognitive overload at entry — students always know where they stand.", "Ensures every student's performance is calibrated from the same baseline.", "Directly addresses Executive Dysfunction: no ambiguity about where to start."] },
+  qfetch:       { title: "Fetch question", body: ["GET /sessions/:id/question — backend builds LLM prompt with {subject} + {level}.", "Prompt returns JSON: { question, options: [A,B,C,D], correct_option, explanation }.", "LLM response is cached per (subject, level) pair for 24 hours to reduce API cost.", "If LLM API fails or exceeds 3s → fallback to curated question bank (50+ Q per level per subject).", "Question returned to frontend; start_time = Date.now() recorded immediately."] },
+  qcard:        { title: "Question card (P1)", body: ["Renders question text + 4 MCQ options (A / B / C / D).", "Countdown timer displayed prominently — configurable per level.", "start_time recorded at question render for hesitation latency tracking.", "Current level badge shown (e.g., 'Level 2 — Intermediate').", "Timer expiry auto-submits and counts as an incorrect answer."] },
+  answer:       { title: "Student answers", body: ["Student selects an option and submits.", "Frontend computes time_taken_ms = Date.now() − start_time.", "POST /sessions/:id/answer sends: { chosen_option, time_taken_ms }.", "Backend validates the answer against stored correct_option.", "Response includes: is_correct, updated current_level, feedback message."] },
+  correct:      { title: "Correct path", body: ["consecutive_correct += 1.", "consecutive_wrong reset to 0.", "If at Level 1: auto-advance to Level 2 (single correct proves basic competency).", "If at Level 2: check if consecutive_correct >= 2 before advancing to Level 3.", "Requires sustained performance — addresses the Illusion of Competence."] },
+  levelup:      { title: "Level up! (P0)", body: ["Frontend receives new current_level in the API response.", "LevelIndicator badge animates to the new level.", "Positive feedback banner shown: 'Great work! Moving to Level 3'.", "consecutive_correct reset to 0 post-advance.", "Next question immediately fetched at the new difficulty level."] },
+  wrong:        { title: "Wrong answer path", body: ["consecutive_wrong += 1.", "consecutive_correct reset to 0 (streak broken).", "If consecutive_wrong < 2: display explanation + correct answer, continue at same level.", "If consecutive_wrong >= 2: Cognitive Overload Rescue is triggered.", "Correct answer and explanation always shown to prevent passive confusion."] },
+  rescue:       { title: "Cognitive Overload Rescue (P0)", body: ["Triggered on 2 consecutive incorrect answers at any level.", "current_level = MAX(1, current_level − 1).", "consecutive_wrong reset to 0.", "FeedbackBanner shows: 'Let us rebuild from here' — positive framing, not failure.", "The next question is served at the lower difficulty level to rebuild confidence."] },
+  hesitation:   { title: "Hesitation tracking (P1)", body: ["time_taken_ms is stored with every question attempt in the database.", "High hesitation = time_taken_ms > 90th percentile of the user's per-level average.", "Flagged responses are marked is_hesitant=true in the question_attempts table.", "In v1: observational only — does NOT directly trigger level changes.", "Surfaced in the Progress Dashboard as a 'confidence signal' trend chart."] },
+  saved:        { title: "Stored in DB", body: ["Every attempt writes to the question_attempts table.", "Fields: attempt_id, session_id, question_text, difficulty_level, is_correct, time_taken_ms.", "Sessions table updated: current_level, consecutive_correct, consecutive_wrong.", "All writes are transactional to prevent partial state corruption on failure."] },
+  summary:      { title: "Session summary", body: ["GET /sessions/:id/summary returns the end-of-session report.", "Includes: total questions, accuracy %, level journey history, hesitation flags, subject.", "Visual breakdown shown: level journey graph + time-per-question chart.", "Data persisted and contributes to the long-term Progress Dashboard.", "CTA options: 'Start new session' or 'View full dashboard'."] },
+  dashboard:    { title: "Progress dashboard (P1)", body: ["GET /users/me/dashboard returns all-time stats for the user.", "Shows: sessions completed, accuracy trend line, level progression over time.", "Subject-level breakdown: separate stats per Python / DSA / DBMS.", "Hesitation chart: tracks confidence signals per topic over time.", "Design goal: scannable in under 30 seconds — trends and streaks are primary."] },
+  accuracy:     { title: "Accuracy trends", body: ["Line chart of correct % per session over time.", "Filterable by subject via a toggle.", "Shows 7-day and 30-day rolling averages.", "Color-coded by the highest level achieved in each session."] },
+  hesitationdash: { title: "Hesitation chart", body: ["Bar chart of average time_taken_ms per topic and question.", "Questions with high hesitation are highlighted in amber.", "Helps students identify which concepts need deliberate revisitation.", "Feeds into the future adaptive model to potentially trigger pre-emptive difficulty adjustments."] },
+  switchsubject: { title: "Subject switching (P1)", body: ["Available from the Home screen or mid-session via a menu.", "Switching creates a new session for the new subject.", "Previous session is saved with full current progress intact.", "Session state (level, streaks) is per-subject — completely independent counters.", "GET /subjects always returns the live list, so new subjects appear automatically."] },
+};
+
+function show(id) {
+  const node = nodes[id];
+  if (!node) return;
+  const panel = document.getElementById('detail');
+  document.getElementById('detail-title').textContent = node.title;
+  const ul = document.getElementById('detail-body');
+  ul.innerHTML = node.body.map(b => `<li>${b}</li>`).join('');
+  panel.style.display = 'block';
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+</body>
+</html>
